@@ -1,0 +1,312 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Absensi Kelas - Multi Halaman</title>
+  <style>
+    /* Global: white background, black text */
+    :root{--bg:#ffffff;--text:#000000;--muted:#555;--accent:#0b78d1;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-smooth:antialiased}
+    a{color:inherit}
+    .app{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    h1{margin:0;font-size:20px}
+    .card{background:var(--bg);border:1px solid #efefef;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}/* Layout */
+.row{display:flex;gap:16px}
+.col{flex:1}
+.sidebar{width:320px}
+
+input,select,button{font-family:inherit}
+input[type=text],input[type=password],input[type=email],input[type=tel],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;background:transparent;color:var(--text)}
+button{padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+
+.small{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #f5f5f5;text-align:left}
+th{font-weight:700}
+
+/* Navigation small */
+nav{display:flex;gap:8px}
+nav button{padding:8px 10px;border-radius:8px}
+
+/* Page container (SPA-like) */
+.page{display:none}
+.page.active{display:block}
+
+/* BERHASIL LOGIN animation page */
+.success-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:320px}
+.success-text{font-size:42px;font-weight:800;letter-spacing:2px;animation:pop 1.2s ease both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
+.confetti{position:relative;width:100%;height:120px;margin-top:18px}
+.confetti div{position:absolute;width:10px;height:14px;border-radius:2px;opacity:0;animation:fall 1.6s linear forwards}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0) ;opacity:1}100%{transform:translateY(240px) rotate(360deg);opacity:1}}
+
+/* Simple responsive */
+@media(max-width:900px){.row{flex-direction:column}.sidebar{width:100%}}
+
+/* tiny helper */
+.mt-8{margin-top:8px}
+.space{height:12px}
+.status-hadir{color:green;font-weight:700}
+.status-izin{color:#ff9800;font-weight:700}
+.status-alpa{color:#f44336;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Absensi Kelas</h1>
+        <div class="small">Background putih • Teks hitam • Dibuat dengan HTML/CSS/JS</div>
+      </div>
+      <nav>
+        <button id="nav-home" class="btn-ghost">Home</button>
+        <button id="nav-success" class="btn-ghost">Halaman Login</button>
+        <button id="nav-admin" class="btn-ghost">Admin</button>
+      </nav>
+    </header><!-- PAGE 1: HOME - Login & Signup (Siswa) -->
+<section id="page-home" class="page active">
+  <div class="row">
+    <aside class="sidebar card">
+      <div style="font-weight:700;margin-bottom:8px">Login Siswa</div>
+      <div class="small">Masuk menggunakan ID/Nama dan password</div>
+      <div class="space"></div>
+      <label class="small">ID / Nama</label>
+      <input type="text" id="login-id" placeholder="contoh: S001 atau Andi" />
+      <div class="space"></div>
+      <label class="small">Password</label>
+      <input type="password" id="login-pass" placeholder="password" />
+      <div class="space"></div>
+      <div style="display:flex;gap:8px">
+        <button id="btn-login">Masuk</button>
+        <button id="btn-guest" class="btn-ghost">Masuk Tanpa Akun</button>
+      </div>
+
+      <div class="space"></div>
+      <div style="font-weight:700;margin-bottom:6px">Buat Akun</div>
+      <div class="small">Pilih metode pembuatan akun (simulasi Google disini)</div>
+      <div class="space"></div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button id="signup-google" class="btn-ghost">Google</button>
+        <button id="signup-email" class="btn-ghost">Email</button>
+        <button id="signup-phone" class="btn-ghost">Nomor</button>
+      </div>
+      <div class="small">Catatan: OAuth Google yang asli memerlukan backend/server. Di sini hanya simulasi untuk demo.</div>
+    </aside>
+
+    <main class="col">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Waktu & Tanggal</div>
+            <div style="font-weight:700" id="clock-full">--</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Pengguna</div>
+            <div id="user-info" style="font-weight:700">Belum masuk</div>
+          </div>
+        </div>
+
+        <div class="space"></div>
+
+        <div style="margin-top:8px">
+          <div style="font-weight:700;margin-bottom:6px">Informasi</div>
+          <div class="small">Pilih login untuk masuk sebagai siswa, atau buat akun. Lalu klik menu Admin untuk mengelola daftar hadir (untuk guru/admin).</div>
+        </div>
+
+      </div>
+
+      <div class="space"></div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">Daftar Siswa (contoh)</div>
+        <table>
+          <thead><tr><th>ID</th><th>Nama</th><th>Keterangan</th></tr></thead>
+          <tbody id="sample-students"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- PAGE 2: ANIMATION 'BERHASIL LOGIN' -->
+<section id="page-success" class="page">
+  <div class="card" style="text-align:center">
+    <div class="success-wrap">
+      <div class="success-text">BERHASIL LOGIN</div>
+      <div class="small">Selamat datang — Anda berhasil masuk.</div>
+      <div class="confetti" id="confetti"></div>
+      <div class="space"></div>
+      <div><button id="go-admin" class="btn-ghost">Lanjut ke Admin</button> <button id="back-home" class="btn-ghost">Kembali</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: ADMIN/GURU MENU -->
+<section id="page-admin" class="page">
+  <div class="row">
+    <aside class="sidebar card">
+      <div style="font-weight:700;margin-bottom:8px">Admin / Guru</div>
+      <div class="small" id="admin-hello">Belum login</div>
+
+      <div class="space"></div>
+      <div style="font-weight:700">Kontrol</div>
+      <div class="space"></div>
+      <button id="btn-open-add" class="btn-ghost">Tambah Siswa</button>
+      <button id="btn-export-csv" class="btn-ghost">Export CSV</button>
+      <button id="btn-clear-records" class="btn-ghost">Reset Absensi</button>
+
+      <div class="space"></div>
+      <div class="small">Pilih tanggal untuk mengisi absensi</div>
+      <input type="date" id="admin-date" />
+
+    </aside>
+
+    <main class="col card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Form Absensi</div>
+        <div class="small">Status: <span id="admin-status">-</span></div>
+      </div>
+
+      <div class="space"></div>
+
+      <table>
+        <thead><tr><th>ID</th><th>Nama</th><th>Absensi</th><th>Catatan</th></tr></thead>
+        <tbody id="admin-students"></tbody>
+      </table>
+
+      <div class="space"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button id="btn-save-admin" class="btn-ghost">Simpan Absensi</button>
+        <button id="btn-refresh-admin" class="btn-ghost">Refresh</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+  </div>  <!-- Modal Add Student -->  <div id="modal-add" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.25)">
+    <div style="background:var(--bg);padding:16px;border-radius:10px;width:360px;box-shadow:0 8px 30px rgba(0,0,0,0.12)">
+      <div style="font-weight:700;margin-bottom:8px">Tambah Siswa</div>
+      <label class="small">ID</label>
+      <input type="text" id="modal-id" placeholder="S004" />
+      <div class="space"></div>
+      <label class="small">Nama</label>
+      <input type="text" id="modal-name" placeholder="Nama siswa" />
+      <div class="space"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px"><button id="modal-save">Simpan</button><button id="modal-cancel" class="btn-ghost">Batal</button></div>
+    </div>
+  </div>  <script>
+    // --- Utilities ---
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+
+    // --- Simple SPA navigation ---
+    const pages = {home:qs('#page-home'), success:qs('#page-success'), admin:qs('#page-admin')};
+    function showPage(name){ Object.values(pages).forEach(p=>p.classList.remove('active')); pages[name].classList.add('active'); }
+    qs('#nav-home').addEventListener('click', ()=>showPage('home'));
+    qs('#nav-success').addEventListener('click', ()=>showPage('success'));
+    qs('#nav-admin').addEventListener('click', ()=>showPage('admin'));
+
+    // --- Clock ---
+    function pad(n){ return n<10? '0'+n: n }
+    function updateClock(){ const now=new Date(); const dayNames=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu']; const day=dayNames[now.getDay()]; const date = `${pad(now.getDate())} ${now.toLocaleString('id-ID',{month:'long'})} ${now.getFullYear()}`; const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`; qs('#clock-full').textContent = `${day}, ${date} ${time}`; }
+    setInterval(updateClock,1000); updateClock();
+
+    // --- Storage keys ---
+    const LS_USERS = 'absensi_users_demo';
+    const LS_ATT = 'absensi_records_demo';
+    const LS_LOGGED = 'absensi_logged_demo';
+
+    function loadJSON(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def }catch(e){return def} }
+    function saveJSON(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+
+    // --- Default sample users ---
+    function ensureDefaults(){ let u = loadJSON(LS_USERS,null); if(!u){ u = [
+        {id:'S001',name:'Andi',email:'andi@example.com',phone:'0812000001',pass:'123456'},
+        {id:'S002',name:'Budi',email:'budi@example.com',phone:'0812000002',pass:'123456'},
+        {id:'S003',name:'Citra',email:'citra@example.com',phone:'0812000003',pass:'123456'}
+      ]; saveJSON(LS_USERS,u); }
+    }
+    ensureDefaults();
+
+    // --- Render sample list ---
+    function renderSampleStudents(){ const tb = qs('#sample-students'); tb.innerHTML=''; const users = loadJSON(LS_USERS,[]); users.forEach(u=>{ const tr = document.createElement('tr'); tr.innerHTML = `<td>${u.id}</td><td>${u.name}</td><td class="small">-</td>`; tb.appendChild(tr); }); }
+    renderSampleStudents();
+
+    // --- Login flow (basic local auth) ---
+    function findUserByIdOrName(token){ const users = loadJSON(LS_USERS,[]); return users.find(u=>u.id.toLowerCase()===token.toLowerCase()||u.name.toLowerCase()===token.toLowerCase()); }
+
+    qs('#btn-login').addEventListener('click', ()=>{
+      const id = qs('#login-id').value.trim(); const pass = qs('#login-pass').value;
+      if(!id||!pass){ alert('Masukkan id/nama dan password'); return; }
+      const users = loadJSON(LS_USERS,[]);
+      const u = users.find(x => (x.id.toLowerCase()===id.toLowerCase()||x.name.toLowerCase()===id.toLowerCase()) && x.pass===pass);
+      if(u){ saveJSON(LS_LOGGED,{type:'user',id:u.id,name:u.name}); qs('#user-info').textContent = `${u.name} (ID: ${u.id})`; triggerSuccess(); } else alert('Gagal login — cek id/nama dan password');
+    });
+
+    // Guest
+    qs('#btn-guest').addEventListener('click', ()=>{ saveJSON(LS_LOGGED,{type:'guest',name:'Tamu'}); qs('#user-info').textContent='Tamu (Tanpa akun)'; triggerSuccess(); });
+
+    // Signup variants (simulated)
+    function createAccount({name,email,phone,pass}){
+      const users = loadJSON(LS_USERS,[]);
+      const next = 'S'+String(users.length+1).padStart(3,'0');
+      const u = {id:next,name,email,phone,pass}; users.push(u); saveJSON(LS_USERS,users); saveJSON(LS_LOGGED,{type:'user',id:u.id,name:u.name}); qs('#user-info').textContent = `${u.name} (ID: ${u.id})`;
+      renderSampleStudents();
+      triggerSuccess();
+    }
+
+    qs('#signup-email').addEventListener('click', ()=>{
+      const name = prompt('Nama lengkap (email)'); if(!name) return; const email = prompt('Email (opsional)')||''; const pass = prompt('Password (minimal 4 karakter)','1234')||'1234'; createAccount({name,email,phone:'',pass});
+    });
+    qs('#signup-phone').addEventListener('click', ()=>{ const name = prompt('Nama lengkap (nomor)'); if(!name) return; const phone = prompt('Nomor ponsel')||''; const pass = prompt('Password','1234')||'1234'; createAccount({name,email:'',phone,pass}); });
+
+    // Simulate Google sign
+    qs('#signup-google').addEventListener('click', ()=>{
+      // NOTE: real Google OAuth needs backend. Here we simulate creating an account with Google name.
+      const name = 'Google User '+String(Date.now()).slice(-4);
+      createAccount({name,email:name.toLowerCase().replace(/ /g,'.')+'@gmail.com',phone:'',pass:''});
+    });
+
+    // --- Success page animation / confetti ---
+    function triggerSuccess(){ showPage('success'); generateConfetti(); }
+    function generateConfetti(){ const wrap = qs('#confetti'); wrap.innerHTML=''; for(let i=0;i<30;i++){ const el = document.createElement('div'); el.style.left = (Math.random()*90)+'%'; el.style.background = `hsl(${Math.random()*360} 80% 60%)`; el.style.animationDelay = (Math.random()*0.6)+'s'; el.style.transform = `translateY(0) rotate(${Math.random()*360}deg)`; wrap.appendChild(el); } }
+    qs('#back-home').addEventListener('click', ()=>{ showPage('home'); });
+    qs('#go-admin').addEventListener('click', ()=>{ showPage('admin'); populateAdmin(); });
+
+    // --- Admin page functionality ---
+    function populateAdmin(){ const users = loadJSON(LS_USERS,[]); const tb = qs('#admin-students'); tb.innerHTML=''; const dateKey = qs('#admin-date').value || new Date().toISOString().slice(0,10); const rec = loadJSON(LS_ATT,{}); const dayRec = rec[dateKey]||{}; users.forEach(u=>{ const tr = document.createElement('tr'); const tdId = document.createElement('td'); tdId.textContent = u.id; const tdName = document.createElement('td'); tdName.textContent = u.name; const tdSel = document.createElement('td'); const sel = document.createElement('select'); ['hadir','izin','alpa'].forEach(s=>{ const op=document.createElement('option'); op.value=s; op.textContent=s; sel.appendChild(op); }); sel.value = (dayRec[u.id]&&dayRec[u.id].status)?dayRec[u.id].status:'alpa'; tdSel.appendChild(sel); const tdNote = document.createElement('td'); const inp = document.createElement('input'); inp.type='text'; inp.placeholder='catatan'; inp.value = (dayRec[u.id]&&dayRec[u.id].notes)?dayRec[u.id].notes:''; tdNote.appendChild(inp); tr.appendChild(tdId); tr.appendChild(tdName); tr.appendChild(tdSel); tr.appendChild(tdNote); tb.appendChild(tr); }); qs('#admin-hello').textContent = 'Halo, Admin/Guru'; qs('#admin-status').textContent = dateKey; }
+
+    qs('#btn-open-add').addEventListener('click', ()=>{ qs('#modal-add').style.display='flex'; });
+    qs('#modal-cancel').addEventListener('click', ()=>{ qs('#modal-add').style.display='none'; });
+    qs('#modal-save').addEventListener('click', ()=>{ const id=qs('#modal-id').value.trim(); const name=qs('#modal-name').value.trim(); if(!id||!name){ alert('Isi id dan nama'); return } const users=loadJSON(LS_USERS,[]); if(users.find(u=>u.id===id)){ alert('ID sudah ada'); return } users.push({id,name,email:'',phone:'',pass:''}); saveJSON(LS_USERS,users); qs('#modal-add').style.display='none'; qs('#modal-id').value=''; qs('#modal-name').value=''; populateAdmin(); renderSampleStudents(); alert('Siswa ditambahkan'); });
+
+    qs('#btn-refresh-admin').addEventListener('click', ()=>{ populateAdmin(); });
+
+    qs('#btn-save-admin').addEventListener('click', ()=>{
+      const dateKey = qs('#admin-date').value || new Date().toISOString().slice(0,10); const tbRows = Array.from(qs('#admin-students').querySelectorAll('tr')); const rec = loadJSON(LS_ATT,{}); if(!rec[dateKey]) rec[dateKey] = {}; tbRows.forEach(row=>{ const id = row.cells[0].textContent; const sel = row.cells[2].querySelector('select').value; const note = row.cells[3].querySelector('input').value; rec[dateKey][id] = {status:sel, notes:note, ts:new Date().toISOString()}; }); saveJSON(LS_ATT,rec); alert('Absensi tersimpan untuk '+dateKey); });
+
+    qs('#btn-export-csv').addEventListener('click', ()=>{
+      const dateKey = qs('#admin-date').value || new Date().toISOString().slice(0,10); exportCSV(dateKey);
+    });
+
+    function exportCSV(dateKey){ const rec = loadJSON(LS_ATT,{}); const dayRec = rec[dateKey]||{}; const users = loadJSON(LS_USERS,[]); let csv = 'id,nama,status,catatan\n'; users.forEach(u=>{ const r = dayRec[u.id]||{status:'alpa',notes:''}; csv += `${u.id},"${u.name}",${r.status},"${r.notes||''}"\n`; }); const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `absensi_${dateKey}.csv`; a.click(); URL.revokeObjectURL(url); }
+
+    qs('#btn-clear-records').addEventListener('click', ()=>{ if(confirm('Hapus semua data absensi?')){ localStorage.removeItem(LS_ATT); alert('Semua data absensi dihapus'); populateAdmin(); } });
+
+    // when admin date changes refresh
+    qs('#admin-date').addEventListener('change', ()=>{ populateAdmin(); });
+
+    // if there's logged user show on UI
+    const logged = loadJSON(LS_LOGGED,null); if(logged){ qs('#user-info').textContent = logged.name ? `${logged.name} ${(logged.id?('(ID:'+logged.id+')':'') )}` : 'Tamu'; }
+
+    // populate admin default date
+    qs('#admin-date').value = new Date().toISOString().slice(0,10);
+    populateAdmin();
+
+  </script></body>
+</html>
